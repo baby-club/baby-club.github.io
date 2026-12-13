@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Младенческий клуб — о клубе</title>
+  <meta name="description" content="Младенческий клуб — бережное пространство для родителей и малышей первого года жизни.">
+  <meta name="theme-color" content="#f6efe4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Шрифты: Lora (заголовки) + Manrope (текст), обе с кириллицей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== ШАПКА (одинаковая на обеих страницах) ===================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">Младенческий клуб</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" aria-current="page">О клубе</a>
+        <a href="materials.html">Материалы</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO =====================
+         Замените тексты и фото. Фото: положите файлы в папку images/
+         и поменяйте src (например, images/hero-1.jpg). alt — краткое описание фото. -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow">Пространство для родителей и малышей</span>
+          <h1>Младенческий клуб</h1>
+          <p class="lead">
+            Тёплое и спокойное место, где родители узнают своего малыша лучше,
+            а малыши растут в атмосфере внимания и уважения к их собственному темпу.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="materials.html">Материалы по развитию</a>
+            <a class="btn btn--ghost" href="#about">Подробнее о клубе</a>
+          </div>
+        </div>
+        <div class="hero__photos">
+          <!-- ФОТО: главное фото клуба (вертикальное, 4:5) -->
+          <figure class="photo photo--portrait">
+            <img src="images/placeholder-1.svg" alt="Мама с малышом на занятии в клубе" width="800" height="1000">
+          </figure>
+          <!-- ФОТО: дополнительное (квадрат) -->
+          <figure class="photo photo--square">
+            <img src="images/placeholder-2.svg" alt="Детали пространства клуба" width="800" height="800">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== О КЛУБЕ: чередование «текст + фото» ===================== -->
+    <section class="section section--alt" id="about">
+      <div class="container">
+
+        <!-- Блок 1: текст слева, фото справа -->
+        <div class="split split--reverse">
+          <div class="split__media">
+            <!-- ФОТО: атмосфера клуба (4:3) -->
+            <figure class="photo">
+              <img src="images/placeholder-3.svg" alt="Атмосфера встречи в клубе" loading="lazy" width="800" height="600">
+            </figure>
+          </div>
+          <div class="split__text">
+            <span class="eyebrow">О клубе</span>
+            <hr class="divider">
+            <h2>Что такое «Младенческий клуб»</h2>
+            <p>
+              Это регулярные встречи для родителей с малышами от рождения до года
+              (здесь — ваше описание формата). Мы создаём среду, в которой можно
+              не торопиться, наблюдать и замечать, как ребёнок познаёт мир.
+            </p>
+            <p>
+              Без давления, сравнений и «нормативов» — с опорой на
+              современные знания о раннем развитии и на чуткость родителя.
+            </p>
+          </div>
+        </div>
+
+        <!-- Блок 2: фото слева, текст справа -->
+        <div class="split">
+          <div class="split__media">
+            <!-- ФОТО: занятие / игровое пространство (вертикальное) -->
+            <figure class="photo photo--portrait">
+              <img src="images/placeholder-4.svg" alt="Малыш исследует игровое пространство" loading="lazy" width="800" height="1000">
+            </figure>
+          </div>
+          <div class="split__text">
+            <span class="eyebrow">Наш подход</span>
+            <hr class="divider">
+            <h2>Бережно, в темпе ребёнка</h2>
+            <p>
+              Мы верим, что каждый малыш развивается в своём ритме. Наша задача —
+              подготовить безопасную и интересную среду и поддержать родителя.
+            </p>
+            <ul class="soft-list">
+              <li>Свободное движение и самостоятельная игра</li>
+              <li>Внимание к сигналам и состоянию малыша</li>
+              <li>Простые материалы вместо перегруженных игрушек</li>
+              <li>Поддерживающее сообщество родителей</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== ФОРМАТ ===================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">Формат</span>
+          <hr class="divider">
+          <h2>Как проходят встречи</h2>
+          <p class="muted">Замените пункты ниже на актуальное описание формата.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="feature__num">01</div>
+            <h3>Небольшие группы</h3>
+            <p>Малыши близкого возраста и их родители — спокойно и без суеты.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__num">02</div>
+            <h3>Подготовленная среда</h3>
+            <p>Пространство и материалы, подобранные под возраст и интересы малышей.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__num">03</div>
+            <h3>Разговор с родителями</h3>
+            <p>Обсуждаем наблюдения, отвечаем на вопросы, делимся знаниями о развитии.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== АВТОР ===================== -->
+    <section class="section section--alt">
+      <div class="container author">
+        <!-- ФОТО: портрет автора/ведущей (4:5) -->
+        <figure class="photo photo--portrait">
+          <img src="images/placeholder-5.svg" alt="Портрет автора клуба" loading="lazy" width="800" height="1000">
+        </figure>
+        <div>
+          <span class="eyebrow">Автор клуба</span>
+          <hr class="divider">
+          <h2>Имя Фамилия</h2>
+          <p>
+            Здесь — несколько слов об авторе: образование, опыт работы с семьями
+            и малышами, почему появился клуб.
+          </p>
+          <p class="quote">
+            «Короткая цитата автора о том, что для неё важно в работе с малышами и родителями».
+          </p>
+          <p class="muted">Специалист по раннему развитию · опыт N лет</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ГАЛЕРЕЯ ===================== -->
+    <section class="section">
+      <div class="container">
+        <div class="gallery-strip">
+          <!-- ФОТО: 3 атмосферных снимка -->
+          <figure class="photo">
+            <img src="images/placeholder-6.svg" alt="Фото со встречи клуба" loading="lazy" width="800" height="600">
+          </figure>
+          <figure class="photo photo--portrait">
+            <img src="images/placeholder-1.svg" alt="Фото со встречи клуба" loading="lazy" width="800" height="1000">
+          </figure>
+          <figure class="photo photo--portrait">
+            <img src="images/placeholder-3.svg" alt="Фото со встречи клуба" loading="lazy" width="800" height="1000">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="cta">
+          <span class="eyebrow">Продолжить знакомство</span>
+          <h2>Материалы по детскому развитию</h2>
+          <p>
+            Мы собрали темы, которые чаще всего волнуют родителей малышей.
+            Начните с бесплатных материалов, а если захочется глубже — там же есть расширенные версии.
+          </p>
+          <div class="cta__actions">
+            <a class="btn" href="materials.html">Посмотреть материалы по детскому развитию</a>
+            <!-- КОНТАКТ: замените ссылку на свой Telegram / WhatsApp / почту -->
+            <a class="btn btn--ghost" href="https://t.me/your_username" target="_blank" rel="noopener">Связаться с клубом</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== ПОДВАЛ ===================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span data-year></span> Младенческий клуб</span>
+      <nav aria-label="Навигация в подвале">
+        <a href="index.html">О клубе</a>
+        <a href="materials.html">Материалы</a>
+        <a href="https://t.me/your_username" target="_blank" rel="noopener">Связаться</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
