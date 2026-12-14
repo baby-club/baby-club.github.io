@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Материалы по детскому развитию — Младенческий клуб</title>
-  <meta name="description" content="Материалы по развитию малышей первого года: сон, движение, прикорм, игра, эмоции и речь.">
-  <meta name="theme-color" content="#f6efe4">
+  <title>Материалы по развитию детей — Mladentsy-club</title>
+  <meta name="description" content="Материалы по развитию детей. Скоро здесь будет много интересного!">
+  <meta name="theme-color" content="#f7efe2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -20,12 +20,14 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html">
-        <span class="logo__mark" aria-hidden="true"></span>
-        <span class="logo__text">Младенческий клуб</span>
+        <img class="logo__mark" src="images/emblem.jpg" alt="" width="44" height="44">
+        <span class="logo__text">Mladentsy-club</span>
       </a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="index.html">О клубе</a>
         <a href="materials.html" aria-current="page">Материалы</a>
+        <!-- КОНТАКТ: замените ссылку на свой Telegram -->
+        <a href="https://t.me/your_username" target="_blank" rel="noopener">Написать ведущей</a>
       </nav>
     </div>
   </header>
@@ -33,44 +35,10 @@
   <main>
     <section class="page-intro">
       <div class="container">
-        <span class="eyebrow">Библиотека клуба</span>
-        <h1>Материалы по детскому развитию</h1>
-        <p class="lead">
-          Темы, которые помогают лучше понимать малыша. Откройте карточку, чтобы
-          прочитать или посмотреть бесплатный материал. Если по теме есть
-          расширенная версия, она будет внутри.
-        </p>
+        <h1>Материалы по развитию детей</h1>
+        <p class="lead">Скоро здесь будет много интересного!</p>
       </div>
     </section>
-
-    <!-- Карточки создаются из data/materials.json (редактируется через Pages CMS). -->
-    <div class="container">
-      <div class="cards" id="cards"></div>
-      <noscript><p class="muted">Для просмотра материалов включите JavaScript.</p></noscript>
-    </div>
   </main>
-
-  <!-- Модальное окно подробного материала -->
-  <dialog class="material-dialog" id="material-dialog" aria-labelledby="material-title">
-    <div class="material-dialog__scroll">
-      <button type="button" class="material-dialog__close" aria-label="Закрыть">×</button>
-      <div id="material-dialog-body"></div>
-    </div>
-  </dialog>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <span>© <span data-year></span> Младенческий клуб</span>
-      <nav aria-label="Навигация в подвале">
-        <a href="index.html">О клубе</a>
-        <a href="materials.html">Материалы</a>
-        <a href="https://t.me/your_username" target="_blank" rel="noopener">Связаться</a>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- Порядок важен: сначала настройки, затем логика -->
-  <script src="js/materials.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>

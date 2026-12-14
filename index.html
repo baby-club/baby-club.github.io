@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Младенческий клуб — о клубе</title>
+  <title>Mladentsy-club — о клубе</title>
   <meta name="description" content="Младенческий клуб — закрытое онлайн-сообщество для родителей с малышами: занятия в небольших группах, родительские встречи и чат в Telegram.">
-  <meta name="theme-color" content="#f6efe4">
+  <meta name="theme-color" content="#f7efe2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-  <!-- Шрифты: Lora (заголовки) + Manrope (текст), обе с кириллицей -->
+  <!-- Шрифты: Cormorant Garamond (заголовки) + Golos Text (текст) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -21,12 +21,14 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html">
-        <span class="logo__mark" aria-hidden="true"></span>
-        <span class="logo__text">Младенческий клуб</span>
+        <img class="logo__mark" src="images/emblem.jpg" alt="" width="44" height="44">
+        <span class="logo__text">Mladentsy-club</span>
       </a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="index.html" aria-current="page">О клубе</a>
         <a href="materials.html">Материалы</a>
+        <!-- КОНТАКТ: замените ссылку на свой Telegram -->
+        <a href="https://t.me/your_username" target="_blank" rel="noopener">Написать ведущей</a>
       </nav>
     </div>
   </header>
@@ -38,7 +40,6 @@
     <section class="hero">
       <div class="container hero__grid">
         <div>
-          <span class="eyebrow">Онлайн-клуб</span>
           <h1>Младенческий клуб</h1>
           <p class="lead">
             Закрытое сообщество для родителей с малышами. Формат — онлайн.
@@ -50,11 +51,6 @@
           <div class="text-block">
             <h2>Площадка для общения</h2>
             <p>Закрытая группа в Telegram, где родители и ведущая общаются, делятся сомнениями и наблюдениями, задают вопросы и вместе ищут ответы.</p>
-          </div>
-          <div class="hero__actions">
-            <!-- КОНТАКТ: замените ссылки на свой Telegram -->
-            <a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener">Написать ведущей</a>
-            <a class="btn btn--ghost" href="materials.html">Материалы</a>
           </div>
         </div>
         <figure class="photo">
@@ -79,6 +75,8 @@
             <p>Ведущая и родители вместе наблюдают за играми, отмечают успехи и трудности малыша, ищут способы поддержать его. С согласия родителя ведущая записывает по ходу занятия короткие видео и выкладывает их в закрытый чат со своими комментариями.</p>
           </div>
         </div>
+        <!-- КОНТАКТ: замените ссылку на свой Telegram -->
+        <div class="section__action"><a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener">Написать ведущей</a></div>
       </div>
     </section>
     <!-- ===================== ВОЗРАСТ И ВСТРЕЧИ ===================== -->
@@ -121,44 +119,66 @@
             </ul>
           </div>
         </div>
+        <!-- КОНТАКТ: замените ссылку на свой Telegram -->
+        <div class="section__action"><a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener">Написать ведущей</a></div>
+      </div>
+    </section>
+    <!-- ===================== ВЕДУЩАЯ ===================== -->
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div class="split__media">
+            <figure class="photo photo--square">
+              <img src="images/leader.jpg" alt="Регина Нахимовская с двумя детьми" loading="lazy" width="891" height="900">
+            </figure>
+          </div>
+          <div class="split__text">
+            <h2>Ведущая клуба</h2>
+            <h3>Регина Нахимовская</h3>
+            <ul class="soft-list">
+              <li>Врач лечебной физкультуры и спортивной медицины</li>
+              <li>Практик Школы двигательного развития по направлению <a href="https://shdr.online/motorika_mladencev" target="_blank" rel="noopener">«Поддержка моторного развития младенца»</a></li>
+              <li>Сертифицированная ведущая программы <a href="https://pervigod.ru/" target="_blank" rel="noopener">«Родители и дети, первый год»</a></li>
+              <li>Соавтор книги <a href="https://boosty.to/shdr/posts/e87514ba-9dd7-46a1-bfae-e7c871fba551" target="_blank" rel="noopener">«Младенцы в движении. Иллюстрированный гид по развитию моторики»</a></li>
+              <li>Мама двоих детей</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
     <!-- ===================== ЛИТЕРАТУРА ===================== -->
-    <section class="section section--alt">
+    <section class="section">
       <div class="container">
         <div class="section__head section__head--center">
           <h2>Литература</h2>
           <p class="muted">Эти книги легли в основу программы занятий в нашем клубе. Их можно смело рекомендовать родителям малышей.</p>
         </div>
         <ul class="books">
-          <li class="feature"><h3>«Игра и движение»</h3><p class="muted">Лизель Полински</p></li>
-          <li class="feature"><h3>«Игровая педагогика»</h3><p class="muted">Има Захарова, Лена Моржина</p></li>
-          <li class="feature"><h3>«Младенческие годы»</h3><p class="muted">Рене Х. Ларго</p></li>
-          <li class="feature"><h3>«Младенцы в движении»</h3><p class="muted">Леонид Зельдин, Регина Нахимовская</p></li>
+          <li class="feature book">
+            <img src="images/book-mladentsy.jpg" alt="Обложка книги «Младенцы в движении»" loading="lazy">
+            <h3>«Младенцы в движении»</h3>
+            <p class="muted">Леонид Зельдин, Регина Нахимовская</p>
+          </li>
+          <li class="feature book">
+            <img src="images/book-pedagogika.jpg" alt="Обложка книги «Игровая педагогика»" loading="lazy">
+            <h3>«Игровая педагогика»</h3>
+            <p class="muted">Има Захарова, Лена Моржина</p>
+          </li>
+          <li class="feature book">
+            <img src="images/book-igra.jpg" alt="Обложка книги «Игра и движение»" loading="lazy">
+            <h3>«Игра и движение»</h3>
+            <p class="muted">Лизель Полински</p>
+          </li>
+          <li class="feature book">
+            <img src="images/book-gody.jpg" alt="Обложка книги «Младенческие годы»" loading="lazy">
+            <h3>«Младенческие годы»</h3>
+            <p class="muted">Ремо Х. Ларго</p>
+          </li>
         </ul>
-        <figure class="photo photo--wide photo--feature">
-              <img src="images/photo-5.jpg" alt="Женщина играет с малышом, лежащим на коврике" loading="lazy" width="800" height="450">
-            </figure>
-      </div>
-    </section>
-    <!-- ===================== ВЕДУЩАЯ ===================== -->
-    <section class="section">
-      <div class="container">
-        <div class="narrow">
-          <span class="eyebrow">Ведущая клуба</span>
-          <hr class="divider">
-          <h2>Регина Нахимовская</h2>
-          <ul class="soft-list">
-            <li>Врач лечебной физкультуры и спортивной медицины</li>
-            <li>Практик Школы двигательного развития по направлению <a href="https://shdr.online/motorika_mladencev" target="_blank" rel="noopener">«Поддержка моторного развития младенца»</a></li>
-            <li>Сертифицированная ведущая программы <a href="https://pervigod.ru/" target="_blank" rel="noopener">«Родители и дети, первый год»</a></li>
-            <li>Соавтор книги <a href="https://boosty.to/shdr/posts/e87514ba-9dd7-46a1-bfae-e7c871fba551" target="_blank" rel="noopener">«Младенцы в движении. Иллюстрированный гид по развитию моторики»</a></li>
-          </ul>
-        </div>
       </div>
     </section>
     <!-- ===================== СТОИМОСТЬ ===================== -->
-    <section class="section section--alt" id="price">
+    <section class="section section--accent" id="price">
       <div class="container">
         <div class="section__head section__head--center">
           <h2>Стоимость участия</h2>
@@ -176,31 +196,36 @@
           </div>
           <ul class="soft-list price__notes">
             <li>Стоимость фиксируется на всё время участия семьи в клубе и не повышается.</li>
+            <li>Возможна оплата в разной валюте.</li>
             <li>При пропуске занятий по причинам со стороны семьи месяц не пересчитывается.</li>
             <li>При отмене занятий по причинам со стороны ведущей стоимость пропорционально пересчитывается.</li>
           </ul>
         </div>
+        <!-- КОНТАКТ: замените ссылку на свой Telegram -->
+        <div class="section__action"><a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener">Написать ведущей</a></div>
       </div>
     </section>
     <!-- ===================== ОТЗЫВЫ ===================== -->
     <section class="section">
       <div class="container">
         <div class="section__head section__head--center">
-          <span class="eyebrow">Отзывы</span>
-          <hr class="divider">
           <h2>Отзывы родителей</h2>
         </div>
         <div class="reviews" data-slider tabindex="0" role="region" aria-label="Отзывы родителей">
           <blockquote class="review">
             <p>Спасибо вам огромное за занятия! Как же ваш клуб поддерживает! Меня мотивируют ваши комментарии и поддерживают играть с малышкой, становлюсь от этого спокойнее и увереннее! Преклоняюсь перед вашим трудом!</p>
-          </blockquote>
-          <blockquote class="review">
-            <p>Огромное спасибо за выбранный формат! Многие специалисты не уважают онлайн, и из-за этого невозможно даже прикоснуться к их великой практике!</p>
-            <p>Здесь же — комфортно, легко и из-за этого поддерживать регулярность намного проще, даже при упадке сил у мамы.</p>
+            <p>Огромное спасибо за выбранный формат! Многие специалисты не уважают онлайн, и из-за этого невозможно даже прикоснуться к их великой практике! Здесь же — комфортно, легко и из-за этого поддерживать регулярность намного проще, даже при упадке сил у мамы.</p>
           </blockquote>
           <blockquote class="review">
             <p>Очень интересный опыт! Очень важны Ваши комментарии. Интересно наблюдать за своими играми со стороны и за другими малышами одного с нами возраста.</p>
             <p>И еще, эти занятия меня очень организуют, поняла, что важно выделять в делах время на такую вот игру, когда никуда не спешишь, наблюдаешь за своим ребенком и присутствуешь в них. В рутинах все в спешке, дела, сидишь и думаешь, вот я тут бездельничаю, а там работы куча. А с Вами ощущаю полное погружение и важность. Очень ценно, спасибо!</p>
+          </blockquote>
+          <blockquote class="review">
+            <p>Мне клуб понравился форматом — с малышами удобно подключиться, оставаясь в комфорте у себя дома. Поддержкой — Регина всегда подсказывает, что как делать, во что играть, что сейчас нужно конкретно моему ребёнку. Доступностью — демократичная цена. Тёплая обстановка, медленный темп ❤️</p>
+          </blockquote>
+          <blockquote class="review">
+            <p>Мы занимались с сыном с 8 месяцев, и занятия были невероятно полезными, интересными, и было очень здорово, что развитие ребенка происходило в игре, что была добрая и приятная атмосфера. Заниматься было не только интересно, но и очень полезно для развития различных навыков.</p>
+            <p>Что ещё понравилось — что вы объясняли многие моменты, которые были непонятны или противоречивы с мнениями других специалистов. И было спокойнее, когда слышала ваше мнение и рекомендации. Благодарим за занятия 🙏🤗</p>
           </blockquote>
         </div>
         <div class="reviews__controls">
@@ -213,11 +238,9 @@
       </div>
     </section>
     <!-- ===================== ЧАСТЫЕ ВОПРОСЫ ===================== -->
-    <section class="section section--alt" id="faq">
+    <section class="section" id="faq">
       <div class="container">
         <div class="section__head section__head--center">
-          <span class="eyebrow">Вопросы и ответы</span>
-          <hr class="divider">
           <h2>Частые вопросы</h2>
         </div>
         <div class="narrow">
@@ -236,34 +259,7 @@
         </div>
       </div>
     </section>
-    <!-- ===================== CTA ===================== -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="cta">
-          <h2>Присоединяйтесь к клубу</h2>
-          <p>Напишите нам, чтобы вступить в клуб или задать вопрос.</p>
-          <div class="cta__actions">
-            <!-- КОНТАКТ: замените ссылки на свой Telegram -->
-            <a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener">Написать ведущей</a>
-            <a class="btn btn--ghost" href="materials.html">Материалы</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
-
-  <!-- ===================== ПОДВАЛ ===================== -->
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <span>© <span data-year></span> Младенческий клуб</span>
-      <nav aria-label="Навигация в подвале">
-        <a href="index.html">О клубе</a>
-        <a href="materials.html">Материалы</a>
-        <a href="https://t.me/your_username" target="_blank" rel="noopener">Связаться</a>
-      </nav>
-    </div>
-  </footer>
 
   <script src="js/main.js"></script>
 </body>
