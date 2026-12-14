@@ -1,13 +1,13 @@
 /* =========================================================================
-   Страница «Материалы»: выводит карточки из window.MATERIALS (js/config.js)
+   Страница «Материалы»: выводит карточки из data/materials.json
    и открывает подробный материал в модальном окне.
-   Править этот файл для добавления тем не нужно — только config.js.
+   Править этот файл для добавления тем не нужно — только data/materials.json
+   (через Pages CMS, поля описаны в .pages.yml).
    ========================================================================= */
 (function () {
   'use strict';
 
-  var materials = window.MATERIALS || [];
-  var links = window.PURCHASE_LINKS || {};
+  var materials = [];
 
   var grid = document.getElementById('cards');
   var dialog = document.getElementById('material-dialog');
@@ -33,7 +33,7 @@
       var tags = (m.tags || []).map(function (t) {
         return '<span class="tag">' + esc(t) + '</span>';
       }).join('');
-      if (m.paid) tags += '<span class="tag tag--accent">Есть расширенная версия</span>';
+      if (m.paid && m.paid.title) tags += '<span class="tag tag--accent">Есть расширенная версия</span>';
 
       return '<button type="button" class="card" data-id="' + esc(m.id) + '" aria-haspopup="dialog">' +
         photo(m.cover, '', '') +
@@ -58,7 +58,7 @@
 
     switch (b.type) {
       case 'text':
-        // html пишется владельцем сайта в config.js, поэтому вставляется как есть
+        // html пишется владельцем сайта в редакторе, поэтому вставляется как есть
         inner = '<div class="material__text">' + (b.html || '') + '</div>';
         break;
 
@@ -90,6 +90,7 @@
         break;
 
       case 'file':
+        if (!b.href) { inner = '<p class="muted">Файл скоро появится</p>'; break; }
         inner = '<a class="file-link" href="' + esc(b.href) + '" target="_blank" rel="noopener">' +
           '<span class="file-link__icon">PDF</span><span>' + esc(b.label || 'Открыть файл') + '</span></a>';
         break;
@@ -99,8 +100,8 @@
 
   /* ---------- Блок платного расширения ---------- */
   function renderOffer(p) {
-    if (!p) return '';
-    var url = links[p.buyKey];
+    if (!p || !p.title) return '';
+    var url = p.buyUrl;
     var ready = url && url !== '#';
     var includes = (p.includes || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
 
@@ -164,8 +165,19 @@
     openMaterial(card.dataset.id, true);
   });
 
-  renderCards();
-
-  // Прямая ссылка на тему: materials.html#sleep
-  if (location.hash.length > 1) openMaterial(decodeURIComponent(location.hash.slice(1)), false);
+  fetch('data/materials.json', { cache: 'no-cache' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function (data) {
+      materials = data.materials || [];
+      renderCards();
+      // Прямая ссылка на тему: materials.html#sleep
+      if (location.hash.length > 1) openMaterial(decodeURIComponent(location.hash.slice(1)), false);
+    })
+    .catch(function (err) {
+      console.error(err);
+      grid.innerHTML = '<p class="muted">Не удалось загрузить материалы. Обновите страницу.</p>';
+    });
 })();

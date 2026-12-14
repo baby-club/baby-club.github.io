@@ -1,0 +1,111 @@
+media:
+  - name: images
+    label: Фото
+    input: images
+    output: images
+    categories: [image]
+    rename: safe
+  - name: files
+    label: Файлы (только бесплатные)
+    input: files
+    output: files
+    categories: [document, video]
+    rename: safe
+
+content:
+  - name: materials
+    label: Материалы
+    type: file
+    path: data/materials.json
+    format: json
+    fields:
+      - name: materials
+        label: Темы
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - { name: title, label: Название, type: string, required: true }
+          - name: id
+            label: Адрес темы
+            type: string
+            required: true
+            description: Латиницей без пробелов, уникальный. Используется в ссылке на тему.
+            pattern:
+              regex: '^[a-z0-9-]+$'
+              message: Только латинские буквы, цифры и дефис
+          - { name: subtitle, label: Подпись на карточке, type: text }
+          - { name: cover, label: Обложка, type: image, required: true }
+          - { name: tags, label: Метки, type: string, list: true }
+          - name: free
+            label: Бесплатная часть
+            type: block
+            list: true
+            blockKey: type
+            blocks:
+              - name: text
+                label: Текст
+                fields:
+                  - { name: title, label: Заголовок, type: string }
+                  - name: html
+                    label: Текст
+                    type: rich-text
+                    options:
+                      format: html
+              - name: video
+                label: Видео
+                fields:
+                  - { name: title, label: Заголовок, type: string }
+                  - name: src
+                    label: Ссылка для встраивания
+                    type: string
+                    description: 'YouTube, VK или Rutube. Для YouTube: https://www.youtube.com/embed/ID'
+                  - name: file
+                    label: Или файл mp4
+                    type: file
+                    options: { media: files, extensions: [mp4] }
+                  - { name: poster, label: Заставка видео, type: image }
+              - name: gallery
+                label: Галерея
+                fields:
+                  - { name: title, label: Заголовок, type: string }
+                  - name: images
+                    label: Фото
+                    type: object
+                    list: true
+                    fields:
+                      - { name: src, label: Фото, type: image, required: true }
+                      - { name: alt, label: Описание, type: string }
+              - name: presentation
+                label: Презентация
+                fields:
+                  - { name: title, label: Заголовок, type: string }
+                  - name: src
+                    label: Ссылка для встраивания
+                    type: string
+                    description: 'Google Slides: https://docs.google.com/presentation/d/ID/embed'
+              - name: file
+                label: Файл
+                fields:
+                  - { name: title, label: Заголовок, type: string }
+                  - { name: label, label: Название ссылки, type: string }
+                  - name: href
+                    label: PDF
+                    type: file
+                    options: { media: files, extensions: [pdf] }
+          - name: paid
+            label: Платный материал
+            type: object
+            description: Оставьте пустым, если платной версии нет.
+            fields:
+              - { name: title, label: Название, type: string }
+              - { name: description, label: Описание, type: text }
+              - { name: includes, label: Что входит, type: string, list: true }
+              - { name: price, label: Цена, type: string }
+              - { name: buttonText, label: Текст кнопки, type: string }
+              - name: buyUrl
+                label: Ссылка на покупку
+                type: string
+                description: Пока поле пустое, кнопка показывает «Скоро».
