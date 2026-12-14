@@ -258,6 +258,9 @@ a:hover { color: var(--accent-hover); }
   gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
+.hero__block { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+.hero__block h2 { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem); margin-bottom: 0.4em; }
+.hero__block p { margin: 0; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
 
 /* ---------- 8. Чередующиеся блоки «текст + фото» ---------- */
@@ -268,7 +271,7 @@ a:hover { color: var(--accent-hover); }
   align-items: center;
 }
 .split + .split { margin-top: clamp(56px, 8vw, 110px); }
-.split--reverse .split__media { order: 2; }
+.split__cards { display: grid; gap: 20px; }
 .split__text { max-width: 540px; }
 
 /* Список с мягкими маркерами */
@@ -287,23 +290,12 @@ a:hover { color: var(--accent-hover); }
   background: var(--accent-soft);
 }
 
-/* ---------- 9. Формат: карточки-пункты ---------- */
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+/* ---------- 9. Карточки ---------- */
 .feature {
   background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 28px;
-}
-.feature__num {
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  color: var(--accent-soft);
-  margin-bottom: 0.5rem;
 }
 .feature p:last-child { margin-bottom: 0; }
 
@@ -583,9 +575,7 @@ body.dialog-open { overflow: hidden; }
   .split,
   .pair { grid-template-columns: 1fr; }
   .books { grid-template-columns: 1fr 1fr; }
-  .split--reverse .split__media { order: 0; }
   .split__text { max-width: none; }
-  .features { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
