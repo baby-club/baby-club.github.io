@@ -28,8 +28,8 @@
   --border-strong: rgba(59, 42, 32, 0.26);
 
   /* Шрифты */
-  --font-heading: "Lora", Georgia, "Times New Roman", serif;
-  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* Размеры */
   --container: 1160px;
@@ -576,6 +576,9 @@ body.dialog-open { overflow: hidden; }
   .pair { grid-template-columns: 1fr; }
   .books { grid-template-columns: 1fr 1fr; }
   .split__text { max-width: none; }
+  /* В одну колонку фото всегда стоит над своим блоком текста */
+  .hero__grid > .photo,
+  .split__media { order: -1; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
