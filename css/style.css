@@ -492,6 +492,17 @@ a:hover { color: var(--text); }
 body.dialog-open { overflow: hidden; }
 
 /* ---------- 16. Адаптив ---------- */
+/* Подвал */
+.site-footer { margin-top: clamp(40px, 6vw, 72px); padding: 36px 0 28px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
+.site-footer__grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; }
+.site-footer__col { display: flex; flex-direction: column; gap: 8px; font-style: normal; }
+.site-footer a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); }
+.site-footer a:hover { text-decoration-color: currentColor; }
+.site-footer__copy { margin: 24px 0 0; font-size: 0.82rem; }
+
+/* Дисклеймер */
+.disclaimer { margin: 24px 0 0; max-width: 640px; padding: 14px 18px; background: var(--sage); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 0.95rem; }
+
 @media (max-width: 900px) {
   .hero__grid,
   .split,
