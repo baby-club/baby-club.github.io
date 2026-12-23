@@ -313,17 +313,23 @@ a:hover { color: var(--text); }
 
 /* ---------- 11. Отзывы внутри разделов и частые вопросы ---------- */
 .reviews-inline {
-  margin: 2.4rem 0;
-  padding-left: 18px;
-  border-left: 2px solid color-mix(in srgb, var(--muted) 45%, transparent);
-  line-height: 1.6;
+  margin: 2.8rem 0;
+  padding: 18px 20px;
+  background: color-mix(in srgb, var(--heading) 6%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--heading) 50%, transparent);
+  border-radius: 2px;
 }
 .reviews-inline__title {
   margin: 0 0 10px;
   font: 700 0.9rem/1.4 var(--font-heading);
-  color: var(--muted);
+  color: color-mix(in srgb, var(--heading) 60%, var(--muted));
 }
-.reviews-inline blockquote { margin: 0; }
+.reviews-inline blockquote {
+  margin: 0;
+  font-size: 0.88em; /* на 12% меньше основного текста */
+  font-style: italic;
+  line-height: 1.6;
+}
 .reviews-inline blockquote + blockquote { margin-top: 12px; }
 .reviews-inline blockquote p { margin: 0; }
 /* Отступы по краям раздела уже заданы самой секцией */
