@@ -15,13 +15,15 @@
   --text: #3a2c23;          /* горький шоколад — текст и заголовки */
   --muted: #6e5b4f;         /* второстепенный текст и подписи */
   --on-accent: #f7efe2;
+  --bright: #bd4524;        /* яркая плашка «онлайн» */
 
   /* Линии */
   --border: #e2d3bc;
 
   /* Шрифты */
-  --font-heading: "Shantell Sans", "Comic Sans MS", cursive;
-  --font-body: "Comfortaa", system-ui, sans-serif;
+  --font-title: "Shantell Sans", "Comic Sans MS", cursive;   /* только H1 */
+  --font-heading: "Comfortaa", system-ui, sans-serif;        /* H2/H3, карточки, метки */
+  --font-body: "Golos Text", system-ui, sans-serif;          /* текст, кнопки, подписи */
 
   /* Размеры */
   --container: 1160px;
@@ -53,7 +55,7 @@ body {
 
 img, video, iframe { display: block; max-width: 100%; }
 
-/* Все заголовки одинаковы по шрифту и кеглю */
+/* H1/H2 крупные, все подзаголовки H3 — одного кегля */
 h1, h2, h3 {
   font-family: var(--font-heading);
   font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
@@ -62,6 +64,9 @@ h1, h2, h3 {
   color: var(--text);
   margin: 0 0 0.6em;
 }
+h1 { font-family: var(--font-title); }
+h3 { font-size: 1.35rem; line-height: 1.3; }
+strong { font-weight: 500; }
 
 p { margin: 0 0 1em; }
 a { color: var(--muted); text-underline-offset: 3px; }
@@ -169,7 +174,6 @@ a:hover { color: var(--text); }
 /* ---------- 5. Секции ---------- */
 .section { padding: clamp(32px, 5vw, 64px) 0; }
 .section--accent { background: var(--sage) var(--paper); }
-.review strong { font-weight: 700; }
 .section__action { margin-top: 2.4rem; text-align: center; }
 .section__head { max-width: 720px; margin-bottom: clamp(32px, 5vw, 56px); }
 .section__head--center { margin-left: auto; margin-right: auto; text-align: center; }
@@ -219,10 +223,10 @@ a:hover { color: var(--text); }
 }
 .club-format {
   padding: 0.3em 0.9em 0.4em;
-  border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--sage);
-  font: 500 0.9rem/1.2 var(--font-body);
+  background: var(--bright);
+  color: #fff;
+  font: 700 clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem)/1.2 var(--font-heading);
   text-transform: lowercase;
 }
 .hero__subtitle { max-width: 32em; margin-bottom: 1.6rem; font-size: 1.15rem; color: var(--muted); }
@@ -230,15 +234,9 @@ a:hover { color: var(--text); }
 .hero__text p:last-child { margin-bottom: 0; }
 
 /* ---------- 8. Блоки «текст + фото» ---------- */
-.columns {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: clamp(32px, 6vw, 88px);
-  align-items: center;
-}
 .formats { list-style: none; margin: 0; padding: 0; }
 .formats li + li { margin-top: 1.4rem; }
-.formats h3 { font-size: 1.35rem; margin-bottom: 0.3em; }
+.formats h3 { margin-bottom: 0.3em; }
 .formats p { margin: 0; }
 .note { max-width: 640px; margin: 2rem auto 0; text-align: center; color: var(--muted); }
 .note + .section__action { margin-top: 1.2rem; }
@@ -250,6 +248,11 @@ a:hover { color: var(--text); }
   grid-template-rows: 1fr auto auto 1fr;
   grid-template-areas: "media ." "media head" "media body" "media .";
   column-gap: clamp(32px, 6vw, 88px);
+}
+/* Зеркальный вариант: фото справа */
+.media-block--right {
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-areas: ". media" "head media" "body media" ". media";
 }
 .media-block__head { grid-area: head; }
 .media-block__media { grid-area: media; align-self: center; }
@@ -294,16 +297,15 @@ a:hover { color: var(--text); }
 }
 .books p { margin: 0; }
 .book { padding: 20px; }
-.book h3 { font-size: 1.25rem; line-height: 1.3; }
 .book img { width: 100%; aspect-ratio: 5 / 7; object-fit: contain; margin-bottom: 1rem; }
 .photo--feature { max-width: 880px; margin: 0 auto; }
 .price { text-align: center; }
 .price p { margin: 0; }
 .price .price__value { font-family: var(--font-heading); font-size: 2rem; color: var(--text); margin-top: 0.4rem; }
-.price__trial { text-align: center; font-weight: 700; }
+.price__trial { text-align: center; font-weight: 500; }
 .price__about { margin: 2rem 0 1.2rem; }
 .section__caption { margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--muted); }
-.section__sub { font-size: 1.2rem; margin: 0; }
+.section__sub { margin: 0; }
 .faq__head { margin-top: clamp(32px, 5vw, 56px); }
 
 /* ---------- 11. Отзывы (листающийся блок) и частые вопросы ---------- */
@@ -385,6 +387,7 @@ a:hover { color: var(--text); }
 .card__meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 .tag {
+  font-family: var(--font-heading);
   display: inline-flex;
   align-items: center;
   padding: 3px 12px;
@@ -508,6 +511,7 @@ a:hover { color: var(--text); }
   border: 1px solid var(--border);
 }
 .offer__label {
+  font-family: var(--font-heading);
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -540,9 +544,9 @@ body.dialog-open { overflow: hidden; }
 .disclaimer { margin: 24px 0 0; max-width: 640px; padding: 14px 18px; background: var(--sage); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 0.95rem; }
 
 @media (max-width: 900px) {
-  .columns,
   .pair { grid-template-columns: 1fr; }
-  .media-block {
+  .media-block,
+  .media-block--right {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
     grid-template-areas: "head" "media" "body";
