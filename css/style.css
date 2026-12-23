@@ -20,8 +20,8 @@
   --border: #e2d3bc;
 
   /* Шрифты */
-  --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Golos Text", system-ui, sans-serif;
+  --font-heading: "Shantell Sans", "Comic Sans MS", cursive;
+  --font-body: "Comfortaa", system-ui, sans-serif;
 
   /* Размеры */
   --container: 1160px;
@@ -169,6 +169,7 @@ a:hover { color: var(--text); }
 /* ---------- 5. Секции ---------- */
 .section { padding: clamp(32px, 5vw, 64px) 0; }
 .section--accent { background: var(--sage) var(--paper); }
+.review strong { font-weight: 700; }
 .section__action { margin-top: 2.4rem; text-align: center; }
 .section__head { max-width: 720px; margin-bottom: clamp(32px, 5vw, 56px); }
 .section__head--center { margin-left: auto; margin-right: auto; text-align: center; }
@@ -205,25 +206,55 @@ a:hover { color: var(--text); }
 
 /* ---------- 7. Hero (страница «О клубе») ---------- */
 .hero { padding: clamp(24px, 4vw, 56px) 0 clamp(32px, 5vw, 64px); }
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: clamp(32px, 5vw, 72px);
+.narrow-wrap { max-width: 808px; }
+.hero__title {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 10px 16px;
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 14px;
 }
-.text-block { margin-top: 1.8rem; }
-.text-block p { margin: 0; }
+.club-format {
+  padding: 0.3em 0.9em 0.4em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--sage);
+  font: 500 0.9rem/1.2 var(--font-body);
+  text-transform: lowercase;
+}
+.hero__subtitle { max-width: 32em; margin-bottom: 1.6rem; font-size: 1.15rem; color: var(--muted); }
+.hero__text { margin-top: 1.6rem; }
+.hero__text p:last-child { margin-bottom: 0; }
 
-/* ---------- 8. Чередующиеся блоки «текст + фото» ---------- */
-.split {
+/* ---------- 8. Блоки «текст + фото» ---------- */
+.columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   gap: clamp(32px, 6vw, 88px);
   align-items: center;
 }
-.split + .split { margin-top: clamp(56px, 8vw, 110px); }
-.split__cards .text-block:first-child { margin-top: 0; }
-.split__text { max-width: 540px; }
+.formats { list-style: none; margin: 0; padding: 0; }
+.formats li + li { margin-top: 1.4rem; }
+.formats h3 { font-size: 1.35rem; margin-bottom: 0.3em; }
+.formats p { margin: 0; }
+.note { max-width: 640px; margin: 2rem auto 0; text-align: center; color: var(--muted); }
+.note + .section__action { margin-top: 1.2rem; }
+
+/* Десктоп: фото в своей колонке. Мобильный: заголовок → фото → текст */
+.media-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas: "media ." "media head" "media body" "media .";
+  column-gap: clamp(32px, 6vw, 88px);
+}
+.media-block__head { grid-area: head; }
+.media-block__media { grid-area: media; align-self: center; }
+.media-block__body { grid-area: body; }
+.media-block__action { margin-top: 1.6rem; }
 
 /* Список с мягкими маркерами */
 .soft-list { list-style: none; padding: 0; margin: 0 0 1em; }
@@ -255,7 +286,7 @@ a:hover { color: var(--text); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .books {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   list-style: none;
   padding: 0;
@@ -263,12 +294,17 @@ a:hover { color: var(--text); }
 }
 .books p { margin: 0; }
 .book { padding: 20px; }
+.book h3 { font-size: 1.25rem; line-height: 1.3; }
 .book img { width: 100%; aspect-ratio: 5 / 7; object-fit: contain; margin-bottom: 1rem; }
-.photo--feature { max-width: 880px; margin: clamp(32px, 5vw, 56px) auto 0; }
+.photo--feature { max-width: 880px; margin: 0 auto; }
 .price { text-align: center; }
 .price p { margin: 0; }
 .price .price__value { font-family: var(--font-heading); font-size: 2rem; color: var(--text); margin-top: 0.4rem; }
-.price__notes { margin-top: 2rem; }
+.price__trial { text-align: center; font-weight: 700; }
+.price__about { margin: 2rem 0 1.2rem; }
+.section__caption { margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.section__sub { font-size: 1.2rem; margin: 0; }
+.faq__head { margin-top: clamp(32px, 5vw, 56px); }
 
 /* ---------- 11. Отзывы (листающийся блок) и частые вопросы ---------- */
 .reviews {
@@ -504,17 +540,19 @@ body.dialog-open { overflow: hidden; }
 .disclaimer { margin: 24px 0 0; max-width: 640px; padding: 14px 18px; background: var(--sage); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 0.95rem; }
 
 @media (max-width: 900px) {
-  .hero__grid,
-  .split,
+  .columns,
   .pair { grid-template-columns: 1fr; }
+  .media-block {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "head" "media" "body";
+  }
+  .media-block__media { margin-bottom: 1.4rem; }
   .books { grid-template-columns: 1fr 1fr; }
-  .split__text { max-width: none; }
-  /* В одну колонку фото всегда стоит над своим блоком текста */
-  .hero__grid > .photo,
-  .split__media { order: -1; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
+  .hero__title { flex-direction: column; align-items: flex-start; }
   .container { padding: 0 18px; }
   .books { grid-template-columns: 1fr; }
   .material-dialog { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; max-width: 100%; }
